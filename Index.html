@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Резюме · Самойлов Филипп</title>
+    <!-- Шрифты: интер для текста, плюс небольшой акцент для имени -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600&display=swap" rel="stylesheet">
+    <!-- Font Awesome для иконок (совсем чуть-чуть) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f6f9fc;   /* очень светлый голубовато-серый */
+            color: #1e2b37;
+            line-height: 1.5;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 30px 24px;
+        }
+
+        /* карточка-обёртка, чтобы отделить от фона */
+        .resume-card {
+            background-color: white;
+            border-radius: 28px;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.03);
+            padding: 40px 45px;
+            transition: box-shadow 0.2s;
+        }
+
+        /* шапка резюме: фото + имя */
+        .resume-header {
+            display: flex;
+            align-items: center;
+            gap: 35px;
+            flex-wrap: wrap;
+            margin-bottom: 35px;
+            padding-bottom: 25px;
+            border-bottom: 1px solid #dee7ed;
+        }
+
+        .avatar-placeholder {
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            background-color: #cbd5e1;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 130 130" width="130" height="130"><circle cx="65" cy="55" r="35" fill="%23a0b3c5"/><circle cx="45" cy="45" r="6" fill="%232d3e4f"/><circle cx="85" cy="45" r="6" fill="%232d3e4f"/><path d="M45 75 Q65 95, 85 75" stroke="%232d3e4f" stroke-width="4" fill="none" stroke-linecap="round"/><rect x="40" y="95" width="50" height="35" fill="%23819bb1" rx="10"/></svg>');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+        }
+
+        .title-section h1 {
+            font-size: 2.8rem;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            color: #0b1a26;
+            margin-bottom: 6px;
+        }
+
+        .title-section .subhead {
+            font-size: 1.2rem;
+            font-weight: 400;
+            color: #4d6272;
+            margin-bottom: 12px;
+        }
+
+        .title-section .badge {
+            background-color: #eaf0f6;
+            padding: 6px 16px;
+            border-radius: 40px;
+            font-size: 0.9rem;
+            color: #2f4b6b;
+            display: inline-block;
+            font-weight: 500;
+        }
+
+        /* сетка 2 колонки: левая (контакты/навыки) и правая (опыт/образование) */
+        .resume-grid {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 40px;
+        }
+
+        /* левая панель */
+        .left-panel {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .info-block {
+            background-color: #f5f9fe;
+            border-radius: 24px;
+            padding: 24px 22px;
+        }
+
+        .info-block h3 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            color: #3e5a73;
+            margin-bottom: 20px;
+            border-bottom: 2px solid rgba(100, 130, 160, 0.2);
+            padding-bottom: 8px;
+        }
+
+        .contact-line {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 16px;
+        }
+        .contact-line i {
+            width: 24px;
+            color: #4f7b9c;
+            font-size: 1.2rem;
+        }
+        .contact-line span {
+            color: #1f3a4e;
+            font-weight: 400;
+            font-size: 0.95rem;
+        }
+
+        .skill-item {
+            margin-bottom: 18px;
+        }
+        .skill-name {
+            font-weight: 500;
+            color: #1f3a4e;
+            margin-bottom: 5px;
+            font-size: 0.95rem;
+        }
+        .skill-bar {
+            height: 8px;
+            background-color: #d3e0ea;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+        .skill-level {
+            height: 8px;
+            background-color: #5982a3;
+            border-radius: 20px;
+            width: 80%; /* заглушка, потом поменяешь */
+        }
+        .skill-level.seventy { width: 70%; }
+        .skill-level.ninety { width: 90%; }
+        .skill-level.sixty { width: 60%; }
+
+        .lang-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 14px;
+            font-size: 0.98rem;
+        }
+        .lang-name {
+            font-weight: 500;
+            color: #1b3447;
+        }
+        .lang-level {
+            color: #4f6b81;
+        }
+
+        /* правая панель */
+        .right-panel {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .entry {
+            margin-bottom: 25px;
+        }
+        .entry-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 6px;
+        }
+        .entry-title {
+            font-weight: 600;
+            font-size: 1.2rem;
+            color: #0b262f;
+        }
+        .entry-sub {
+            font-weight: 500;
+            color: #326480;
+        }
+        .entry-date {
+            color: #5b798f;
+            font-size: 0.9rem;
+            background: #eef3f8;
+            padding: 3px 12px;
+            border-radius: 30px;
+        }
+        .entry-desc {
+            color: #2f495a;
+            font-size: 0.95rem;
+            margin-top: 10px;
+            padding-left: 5px;
+            border-left: 3px solid #b5cfdf;
+            padding-left: 18px;
+        }
+
+        .education-item {
+            margin-bottom: 20px;
+        }
+        .education-item .entry-title {
+            font-size: 1.1rem;
+            margin-bottom: 2px;
+        }
+
+        hr {
+            border: none;
+            border-top: 1px dashed #bdcfdd;
+            margin: 20px 0;
+        }
+
+        /* мелкий текст-заглушка */
+        .placeholder-note {
+            display: inline-block;
+            background-color: #e2ecf5;
+            padding: 2px 10px;
+            border-radius: 50px;
+            font-size: 0.7rem;
+            color: #456076;
+            margin-left: 6px;
+            vertical-align: middle;
+        }
+
+        .footer-meta {
+            margin-top: 35px;
+            font-size: 0.8rem;
+            color: #6b8ba0;
+            text-align: center;
+            border-top: 1px solid #dae4ec;
+            padding-top: 25px;
+        }
+
+        /* адаптация */
+        @media (max-width: 700px) {
+            .resume-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            .resume-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .avatar-placeholder {
+                width: 110px;
+                height: 110px;
+            }
+            .resume-card {
+                padding: 25px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="resume-card">
+            <!-- шапка с фото-заглушкой -->
+            <div class="resume-header">
+                <img src="images/1.jpg" style="width:130px; height:130px; border-radius:50%; object-fit:cover; box-shadow:0 4px 12px rgba(0,0,0,0.04);">
+                <div class="title-section">
+                    <h1>Самойлов Филипп</h1>
+                    <div class="subhead">Экономист-аналитик/экономист<span class="placeholder-note">резюме</span></div>
+                    <div class="badge">Ищу возможности в финансовой сфере</div>
+                </div>
+            </div>
+
+            <!-- основная сетка резюме -->
+            <div class="resume-grid">
+                <!-- ЛЕВАЯ КОЛОНКА: контакты, навыки, языки -->
+                <div class="left-panel">
+                    <!-- контакты (заглушки) -->
+                    <div class="info-block">
+                        <h3>Контакты</h3>
+                        <div class="contact-line">
+                            <i class="fas fa-phone-alt"></i>
+                            <span>+7 (960) 712‑75‑20 <span class="placeholder-note">мобильный</span></span>
+                        </div>
+                        <div class="contact-line">
+                            <i class="fas fa-envelope"></i>
+                            <span>fleafil@yandex.ru</span>
+                        </div>
+                        <div class="contact-line">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Москва (готов активным командировкам)</span>
+                        </div>
+                    </div>
+                    <!-- языки -->
+                    <div class="info-block">
+                        <h3>Языки</h3>
+                        <div class="lang-item">
+                            <span class="lang-name">Русский</span>
+                            <span class="lang-level">Родной</span>
+                        </div>
+                        <div class="lang-item">
+                            <span class="lang-name">Английский</span>
+                            <span class="lang-level">B1</span>
+                        </div>
+                        <div class="lang-item">
+                            <span class="lang-name">Китайский</span>
+                            <span class="lang-level">B1<span class="placeholder-note">в процессе</span></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ПРАВАЯ КОЛОНКА: опыт, образование, о себе -->
+                <div class="right-panel">
+                    <!-- кратко о себе -->
+                    <div class="info-block" style="background: transparent; padding:0;">
+                        <h3 style="margin-top:0;">О себе</h3>
+                        <p style="color: #2b4457; margin-bottom: 15px;">Возраст: 35 лет.Специалист с фундаментальной квалификацией:выпускник технического вуза по специальности «экономист».
+Имею огромное желание развиваться в сфере экономики и финансов. Умею быстро обучаться. Обладаю высоким уровнем дисциплины и способностью к обучению. <span class="placeholder-note"></span></p>
+                    </div>
+
+                    <!-- опыт работы -->
+                    <div>
+                        <h3 style="margin-bottom: 15px; color:#1b3b4e;">Опыт работы</h3>
+                        
+                        <div class="entry">
+                            <div class="entry-header">
+                                <span class="entry-title">Начальник смены</span>
+                                <span class="entry-date">2024 — н.в.</span>
+                            </div>
+                            <div class="entry-sub">ООО ТФП</div>
+                            <div class="entry-desc">
+                                — Управление командой из 8 человек<br>
+                                — Контроль качества на производстве<br>
+                                — Ведение документации и статистики на производстве
+                            </div>
+                        </div>
+
+                        <div class="entry">
+                            <div class="entry-header">
+                                <span class="entry-title">Экономист-стажер</span>
+                                <span class="entry-date">2023 — 2024</span>
+                            </div>
+                            <div class="entry-sub">ООО Торговый проект</div>
+                            <div class="entry-desc">
+                                — Выполнял выгрузки данных из 1С, проверял корректность заполнения.<br>
+                                — Помощь во внедрении 1С, обучение сотрудников.<br>
+                                — Готовил презентации с аналитикой для руководства.
+                            </div>
+                        </div>
+
+                        <div class="entry">
+                            <div class="entry-header">
+                                <span class="entry-title">Печатник плоской печати</span>
+                                <span class="entry-date">2009 — 2024</span>
+                            </div>
+                            <div class="entry-sub">ТПК Полиграфический комбинат.</div>
+                            <div class="entry-desc">
+                                — Выполнение полного цикла печати. А так же, постпечатных процессов.<br>
+                                — Освоил работу в CorelDRAW и Adobe Photoshop на базовом уровне. Опыт составление макетов для печати.
+                            </div>
+                        </div>
+                        <hr>
+                    </div>
+
+                    <!-- образование -->
+                    <div>
+                        <h3 style="margin-bottom: 15px;">Образование</h3>
+                        <div class="education-item">
+                            <div class="entry-title">ТГТУ Тверской Государственный Технический Университет</div>
+                            <div class="entry-sub">Экономический факультет, кафедра экономики и управления производством</div>
+                            <div class="entry-date" style="display:inline-block; margin-top:5px;">2017–2022</div>
+                        </div>
+                        <div class="education-item">
+                            <div class="entry-title">ТГУ Тверской Государственный Университет</div>
+                            <div class="entry-sub">Исторический факультет, кафедра всеобщей истории</div>
+                            <div class="entry-date" style="display:inline-block; margin-top:5px;">2010–2016</div>
+                        </div>
+
+                        <div class="education-item">
+                            <div class="entry-title">Курсы 1С - программист</div>
+                            <div class="entry-sub">Нетология, 250+ часов <span class="placeholder-note">От новичка до уровня middle</span></div>
+                            <div class="entry-date" style="display:inline-block; margin-top:5px;">2026</div>
+                        </div>
+                        <div class="education-item">
+                            <div class="entry-title">Бухгалтерский учет</div>
+                            <div class="entry-sub">Нетология</div>
+                            <div class="entry-date" style="display:inline-block; margin-top:5px;">2025</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
